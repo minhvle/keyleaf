@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14141e">
+  <meta name="description" content="Practise typing with your own text, EPUB, and PDF files in a quiet, offline typing workspace.">
+  <title>Keyleaf · Typing practice</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="" width="39" height="39">
+        <span>Keyleaf<span class="brand-dot">.</span></span>
+      </div>
+      <button class="button quiet" id="install" type="button"><span aria-hidden="true">⇩</span> Install app</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Typing practice<span class="brand-dot">.</span></h1>
+      <p>Bring a text you like and practise at your own pace.</p>
+    </div>
+    <div class="workspace">
+      <aside class="panel library" aria-labelledby="library-heading">
+        <h2 id="library-heading">Your texts</h2>
+        <button type="button" class="button primary import" id="import"><span aria-hidden="true">＋</span> Import text file</button>
+        <input type="file" id="file" accept=".txt,.epub,.pdf,text/plain,application/epub+zip,application/pdf" hidden>
+        <p class="file-note">TXT up to 2 MB · EPUB and PDF up to 25 MB</p>
+        <p class="notice" id="message" role="status" hidden></p>
+        <ul id="texts" class="text-list"></ul>
+        <p class="privacy"><span aria-hidden="true">◈</span> Files stay in this browser.</p>
+      </aside>
+      <section class="panel practice" id="practice" aria-labelledby="title">
+        <div class="practice-header">
+          <div class="document">
+            <p id="page-label" class="eyebrow">Passage 1 of 3</p>
+            <h2 id="title">A slow morning</h2>
+          </div>
+          <button class="button quiet restart" id="restart" type="button"><span aria-hidden="true">↻</span> Restart</button>
+        </div>
+        <div class="metrics">
+          <div><span id="speed" class="number">—</span><span class="metric-name">Speed <abbr title="Words per minute">(WPM)</abbr></span></div>
+          <div><span id="accuracy" class="number">—</span><span class="metric-name">Accuracy</span></div>
+          <div><span id="progress" class="number">0%</span><span class="metric-name">Passage progress</span></div>
+        </div>
+        <div class="reader" id="reader">
+          <p class="passage" id="passage" dir="auto"></p>
+        </div>
+        <div class="entry">
+          <label for="typing" class="sr-only">Type the passage shown above</label>
+          <textarea id="typing" rows="1" wrap="off" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="typing-hint" placeholder="Start typing here…" dir="auto"></textarea>
+          <p class="hint" id="typing-hint">Use Backspace to correct mistakes. Press Enter for ↵.</p>
+        </div>
+        <div class="passage-footer">
+          <button class="button quiet" id="previous" type="button"><span aria-hidden="true">←</span> Previous</button>
+          <p id="complete" role="status"></p>
+          <button class="button quiet" id="next" type="button">Next <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <h2 id="install-title">Install Keyleaf</h2>
+    <p id="install-help"></p>
+    <form method="dialog"><button class="button primary">Done</button></form>
+  </dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <h2 id="remove-title">Remove this text?</h2>
+    <p id="remove-help"></p>
+    <form method="dialog">
+      <button class="button quiet" value="cancel" autofocus>Cancel</button>
+      <button class="button primary" value="remove">Remove text</button>
+    </form>
+  </dialog>
+</body>
+</html>
